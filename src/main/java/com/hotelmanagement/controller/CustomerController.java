@@ -27,10 +27,8 @@ public class CustomerController {
     }
 
     @GetMapping("/customer/bookings/create")
-    public String showBookingForm(
-            Model model) {
+    public String showBookingForm(Model model) {
 
-        System.out.println("SPRING BOOKING GET HIT");
         model.addAttribute(
                 "rooms",
                 roomService.getAllRooms()
@@ -38,53 +36,28 @@ public class CustomerController {
 
         return "customer/booking-form";
     }
+
     @PostMapping("/customer/bookings/create")
     public String createBooking(
 
-            @RequestParam("customerId")
-            Long customerId,
-
-            @RequestParam("roomId")
-            Long roomId,
-
-            @RequestParam("checkInDate")
-            String checkInDate,
-
-            @RequestParam("checkOutDate")
-            String checkOutDate,
-
+            @RequestParam Long customerId,
+            @RequestParam Long roomId,
+            @RequestParam String checkInDate,
+            @RequestParam String checkOutDate,
             Model model) {
 
-        System.out.println("================================");
-        System.out.println("CREATE BOOKING HIT");
-        System.out.println("customerId = " + customerId);
-        System.out.println("roomId = " + roomId);
-        System.out.println("checkInDate = " + checkInDate);
-        System.out.println("checkOutDate = " + checkOutDate);
-        System.out.println("================================");
         try {
-            System.out.println("CALLING BOOKING SERVICE");
+
             bookingService.createBooking(
-
                     customerId,
-
                     roomId,
-
-                    LocalDate.parse(
-                            checkInDate
-                    ),
-
-                    LocalDate.parse(
-                            checkOutDate
-                    )
+                    LocalDate.parse(checkInDate),
+                    LocalDate.parse(checkOutDate)
             );
-            System.out.println("BOOKING CREATED SUCCESSFULLY");
 
             return "customer/booking-success";
 
         } catch (Exception e) {
-
-            e.printStackTrace();
 
             model.addAttribute(
                     "errorMessage",

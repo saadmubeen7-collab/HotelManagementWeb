@@ -21,7 +21,7 @@ public class AdminController {
     @Autowired
     private RoomService roomService;
 
-    @GetMapping("/spring/admin/rooms")
+    @GetMapping("/admin/rooms")
     public String rooms(
             Model model) {
 
@@ -32,7 +32,7 @@ public class AdminController {
 
         return "admin/room-list";
     }
-    @GetMapping("/spring/admin/rooms/add")
+    @GetMapping("/admin/rooms/add")
     public String showAddRoomForm() {
 
         System.out.println("GET METHOD HIT");
@@ -40,7 +40,7 @@ public class AdminController {
         return "admin/add-room";
     }
 
-    @PostMapping("/spring/admin/rooms/add")
+    @PostMapping("/admin/rooms/add")
     public String addRoom(
             @RequestParam("roomNumber") String roomNumber,
             @RequestParam("roomType") String roomType,
@@ -63,7 +63,7 @@ public class AdminController {
 
             roomService.addRoom(room);
 
-            return "redirect:/spring/spring/admin/rooms";
+            return "redirect:/spring/admin/rooms";
         } catch (Exception e) {
 
             e.printStackTrace();
@@ -75,5 +75,10 @@ public class AdminController {
 
             return "admin/add-room";
         }
+    }
+    @GetMapping("/admin/home")
+    public String adminHome() {
+        System.out.println("ADMIN HOME HIT");
+        return "admin/admin-home";
     }
 }
