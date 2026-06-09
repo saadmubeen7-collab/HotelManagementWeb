@@ -22,5 +22,22 @@
     <error-code>500</error-code>
     <location>/errors/500.jsp</location>
   </error-page>
+  <!-- Spring DispatcherServlet -->
+
+  <servlet>
+    <servlet-name>spring</servlet-name>
+
+    <servlet-class>
+      org.springframework.web.servlet.DispatcherServlet
+    </servlet-class>
+
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>spring</servlet-name>
+
+    <url-pattern>/spring/*</url-pattern>
+  </servlet-mapping>
 
 </web-app>

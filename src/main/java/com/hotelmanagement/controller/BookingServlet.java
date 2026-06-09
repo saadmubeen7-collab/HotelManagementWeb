@@ -8,6 +8,9 @@ import com.hotelmanagement.service.RoomServiceImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -16,8 +19,10 @@ import java.time.LocalDate;
 public class BookingServlet
         extends HttpServlet {
 
+    @Autowired
     private BookingService bookingService;
 
+    @Autowired
     private RoomService roomService;
 
     @Override
@@ -30,24 +35,16 @@ public class BookingServlet
                 new RoomServiceImpl();
     }
 
-    @Override
-    protected void doGet(
-            HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException,
-            IOException {
+    @GetMapping("/spring/customer/bookings/create")
+    public String showBookingForm(
+            Model model) {
 
-        request.setAttribute(
+        model.addAttribute(
                 "rooms",
                 roomService.getAllRooms()
         );
 
-        request.getRequestDispatcher(
-                "/WEB-INF/views/customer/booking-form.jsp"
-        ).forward(
-                request,
-                response
-        );
+        return "customer/booking-form";
     }
 
     @Override

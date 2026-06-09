@@ -11,12 +11,14 @@ import com.hotelmanagement.repository.jdbc.CustomerJDBCRepository;
 import com.hotelmanagement.repository.jdbc.RoomJDBCRepository;
 import com.hotelmanagement.repository.jpa.BookingJPARepository;
 import com.hotelmanagement.repository.jpa.PaymentJPARepository;
+import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
+@Service
 public class BookingServiceImpl implements BookingService {
 
     private final BookingRepository bookingRepository = new BookingJPARepository();

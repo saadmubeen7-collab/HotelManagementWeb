@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-
+${errorMessage}
 <!DOCTYPE html>
 
 <html>
@@ -16,8 +16,8 @@
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 <h2>Add Room</h2>
 
-<form method="post"
-      action="${pageContext.request.contextPath}/admin/rooms/add">
+<form action="${pageContext.request.contextPath}/spring/spring/admin/rooms/add"
+      method="post">
 
     <label>
         Room Number

@@ -2,8 +2,7 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.hotelmanagement</groupId>
-  <artifactId>HotelManagementWeb</artifactId>
-  <packaging>war</packaging>
+  <artifactId>HotelManagementSpringMVC</artifactId>  <packaging>war</packaging>
   <version>1.0-SNAPSHOT</version>
   <name>HotelManagementWeb Maven Webapp</name>
   <url>http://maven.apache.org</url>
@@ -76,8 +75,53 @@
       <artifactId>jakarta.persistence-api</artifactId>
       <version>3.1.0</version>
     </dependency>
+    <!-- Spring Core -->
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>6.1.8</version>
+    </dependency>
+
+    <!-- Spring Beans -->
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-beans</artifactId>
+      <version>6.1.8</version>
+    </dependency>
+
+    <!-- Spring Web -->
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-web</artifactId>
+      <version>6.1.8</version>
+    </dependency>
+
+    <!-- Spring MVC -->
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>6.1.8</version>
+    </dependency>
   </dependencies>
   <build>
-    <finalName>HotelManagementWeb</finalName>
+    <finalName>HotelManagementSpringMVC</finalName>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+
+        <configuration>
+          <source>19</source>
+          <target>19</target>
+          <parameters>true</parameters>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

@@ -10,11 +10,11 @@
 </head>
 <body>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
-<h2>Create Booking</h2>
+<h2>Create Booking - SPRING VERSION</h2>
 <div class="container">
     <div class="card">
 <form method="post"
-      action="${pageContext.request.contextPath}/customer/bookings/create">
+     action="${pageContext.request.contextPath}/spring/customer/bookings/create">
 
     <label>Customer ID</label>
 

@@ -4,12 +4,13 @@ import com.hotelmanagement.model.entity.Room;
 import com.hotelmanagement.model.entity.RoomStatus;
 import com.hotelmanagement.repository.RoomRepository;
 import com.hotelmanagement.repository.jdbc.RoomJDBCRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-
+@Service
 public class RoomServiceImpl implements RoomService {
 
     private final RoomRepository roomRepository = new RoomJDBCRepository();

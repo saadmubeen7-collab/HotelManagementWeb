@@ -9,11 +9,13 @@ import com.hotelmanagement.repository.CustomerRepository;
 import com.hotelmanagement.repository.jdbc.CustomerJDBCRepository;
 import com.hotelmanagement.service.CustomerService;
 import com.hotelmanagement.service.SessionManager;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
+@Service
 public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerRepository customerRepository = new CustomerJDBCRepository();
