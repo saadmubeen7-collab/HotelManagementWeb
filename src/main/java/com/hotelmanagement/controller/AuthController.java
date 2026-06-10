@@ -1,5 +1,6 @@
 package com.hotelmanagement.controller;
 
+import com.hotelmanagement.model.dto.CustomerRegistrationDTO;
 import com.hotelmanagement.model.dto.LoginDTO;
 import com.hotelmanagement.model.entity.Customer;
 import com.hotelmanagement.model.entity.UserRole;
@@ -94,5 +95,63 @@ public class AuthController {
         }
 
         return "redirect:/login";
+    }
+
+    @GetMapping("/register")
+
+    public String showRegisterPage() {
+
+        return "auth/register";
+
+    }
+
+    @PostMapping("/register")
+
+    public String registerCustomer(
+
+            @RequestParam String name,
+
+            @RequestParam String email,
+
+            @RequestParam String phone,
+
+            @RequestParam String password,
+
+            Model model) {
+
+        try {
+
+            CustomerRegistrationDTO dto =
+
+                    new CustomerRegistrationDTO(
+
+                            name,
+
+                            email,
+
+                            phone,
+
+                            password
+
+                    );
+
+            customerService.registerCustomer(dto);
+
+            return "redirect:/login";
+
+        } catch (Exception e) {
+
+            model.addAttribute(
+
+                    "errorMessage",
+
+                    e.getMessage()
+
+            );
+
+            return "auth/register";
+
+        }
+
     }
 }
