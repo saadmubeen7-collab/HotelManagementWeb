@@ -11,7 +11,7 @@
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 <h2>Customer Registration</h2>
 
-<form method="post" action="${pageContext.request.contextPath}/register">
+<form method="post" action="${pageContext.request.contextPath}/spring/register">
 
     <input type="text" name="name" placeholder="Name" required>
 

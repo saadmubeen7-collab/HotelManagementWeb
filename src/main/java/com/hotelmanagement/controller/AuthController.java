@@ -114,7 +114,7 @@ public class AuthController {
             @RequestParam String password,
 
             Model model) {
-
+        System.out.println("REGISTER CONTROLLER HIT");
         try {
 
             CustomerRegistrationDTO dto =
@@ -130,9 +130,9 @@ public class AuthController {
                             password
 
                     );
-
+            System.out.println("REGISTER CONTROLLER HIT");
             customerService.registerCustomer(dto);
-
+            System.out.println("REDIRECTING TO /spring/login");
             return "redirect:/spring/login";
 
         } catch (Exception e) {
