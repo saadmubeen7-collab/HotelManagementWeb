@@ -16,7 +16,7 @@
 
 </h2>
 
-<a href="${pageContext.request.contextPath}/customer/home">
+<a href="${pageContext.request.contextPath}/spring/customer/home">
 
     Back To Home
 
