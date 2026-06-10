@@ -47,6 +47,8 @@ public class AuthController {
             Customer customer =
                     customerService
                             .getCustomerByEmail(email);
+            System.out.println("EMAIL = " + email);
+            System.out.println("ROLE = " + customer.getRole());
 
             session.setAttribute(
                     "loggedInUser",

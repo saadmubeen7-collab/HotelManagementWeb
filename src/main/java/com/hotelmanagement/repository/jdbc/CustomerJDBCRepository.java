@@ -19,10 +19,10 @@ public class CustomerJDBCRepository implements CustomerRepository {
     public void save(Customer customer) {
 
         String sql = """
-                INSERT INTO customers
-                (name, email, phone, password_hash)
-                VALUES (?, ?, ?, ?)
-                """;
+        INSERT INTO customers
+        (name, email, phone, password_hash, role)
+        VALUES (?, ?, ?, ?, ?)
+        """;
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
@@ -31,6 +31,7 @@ public class CustomerJDBCRepository implements CustomerRepository {
             preparedStatement.setString(2, customer.getEmail());
             preparedStatement.setString(3, customer.getPhone());
             preparedStatement.setString(4, customer.getPassword());
+            preparedStatement.setString(5, customer.getRole().name());
             preparedStatement.executeUpdate();
 
         } catch (SQLException e) {
