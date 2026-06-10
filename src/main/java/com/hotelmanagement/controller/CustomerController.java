@@ -2,6 +2,7 @@ package com.hotelmanagement.controller;
 
 import com.hotelmanagement.service.BookingService;
 import com.hotelmanagement.service.RoomService;
+import com.hotelmanagement.thread.ReportTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -71,5 +72,24 @@ public class CustomerController {
 
             return "customer/booking-form";
         }
+    }
+    @GetMapping("/customer/reports/async")
+    public String asyncReport(
+            Model model) {
+
+        System.out.println("ASYNC REPORT HIT");
+        Thread thread =
+                new Thread(
+                        new ReportTask()
+                );
+
+        thread.start();
+
+        model.addAttribute(
+                "message",
+                "Report generation started in background."
+        );
+
+        return "customer/async-report";
     }
 }

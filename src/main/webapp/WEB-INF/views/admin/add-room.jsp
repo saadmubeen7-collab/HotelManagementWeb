@@ -16,7 +16,7 @@ ${errorMessage}
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 <h2>Add Room</h2>
 
-<form action="${pageContext.request.contextPath}/spring/spring/admin/rooms/add"
+<form action="${pageContext.request.contextPath}/spring/admin/rooms/add"
       method="post">
 
     <label>

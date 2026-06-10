@@ -1,4 +1,3 @@
-
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <div class="navbar">
@@ -7,15 +6,15 @@
 
         <c:when test="${sessionScope.role == 'ADMIN'}">
 
-           <a href="${pageContext.request.contextPath}/admin/home">
+           <a href="${pageContext.request.contextPath}/spring/admin/home">
                Home
            </a>
 
-           <a href="${pageContext.request.contextPath}/admin/rooms">
+           <a href="${pageContext.request.contextPath}/spring/admin/rooms">
                Room Management
            </a>
 
-            <a href="${pageContext.request.contextPath}/customer/reports/bookings">
+            <a href="${pageContext.request.contextPath}/spring/admin/reports/bookings">
                 Reports
             </a>
 
@@ -23,15 +22,15 @@
 
         <c:otherwise>
 
-            <a href="${pageContext.request.contextPath}/customer/home">
+            <a href="${pageContext.request.contextPath}/spring/customer/home">
                 Home
             </a>
 
-            <a href="${pageContext.request.contextPath}/customer/bookings/create">
+            <a href="${pageContext.request.contextPath}/spring/customer/bookings/create">
                 Booking
             </a>
 
-            <a href="${pageContext.request.contextPath}/customer/reports/bookings">
+            <a href="${pageContext.request.contextPath}/spring/admin/reports/bookings">
                 Reports
             </a>
 
@@ -39,7 +38,7 @@
 
     </c:choose>
 
-    <a href="${pageContext.request.contextPath}/logout">
+    <a href="${pageContext.request.contextPath}/spring/logout">
         Logout
     </a>
 

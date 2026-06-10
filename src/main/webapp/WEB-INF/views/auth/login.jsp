@@ -12,7 +12,7 @@
 <h2>Login</h2>
 <div class="container">
     <div class="card">
-<form method="post" action="${pageContext.request.contextPath}/login">
+<form method="post" action="${pageContext.request.contextPath}/spring/login">
 
     <label>Email</label>
     <input type="email" name="email" required>
@@ -33,7 +33,7 @@
 
 <p>${errorMessage}</p>
 
-<a href="${pageContext.request.contextPath}/register"> Register Here </a>
+<a href="${pageContext.request.contextPath}/spring/register"> Register Here </a>
 
 </body>
 </html>

@@ -21,13 +21,13 @@ public class AuthController {
     @Autowired
     private CustomerService customerService;
 
-    @GetMapping("/spring/login")
+    @GetMapping("/login")
     public String showLoginPage() {
 
         return "auth/login";
     }
 
-    @PostMapping("/spring/login")
+    @PostMapping("/login")
     public String login(
             @RequestParam String email,
             @RequestParam String password,
@@ -63,16 +63,12 @@ public class AuthController {
                     customer.getRole()
             );
 
-            if (
-                    customer.getRole()
-                            ==
-                            UserRole.ADMIN
-            ) {
+            if (customer.getRole() == UserRole.ADMIN) {
 
-                return "redirect:/admin/home";
+                return "redirect:/spring/admin/home";
             }
 
-            return "redirect:/customer/home";
+            return "redirect:/spring/customer/home";
 
         } catch (Exception e) {
 
@@ -85,7 +81,7 @@ public class AuthController {
         }
     }
 
-    @GetMapping("/spring/logout")
+    @GetMapping("/logout")
     public String logout(
             HttpSession session) {
 
@@ -94,7 +90,7 @@ public class AuthController {
             session.invalidate();
         }
 
-        return "redirect:/login";
+        return "redirect:/spring/login";
     }
 
     @GetMapping("/register")
@@ -137,7 +133,7 @@ public class AuthController {
 
             customerService.registerCustomer(dto);
 
-            return "redirect:/login";
+            return "redirect:/spring/login";
 
         } catch (Exception e) {
 
@@ -152,6 +148,15 @@ public class AuthController {
             return "auth/register";
 
         }
+
+    }
+    @GetMapping("/test")
+
+    public String test() {
+
+        System.out.println("AUTH CONTROLLER HIT");
+
+        return "auth/login";
 
     }
 }

@@ -1,25 +1,28 @@
 package com.hotelmanagement.controller;
 
+import com.hotelmanagement.model.entity.*;
+import com.hotelmanagement.service.BookingService;
 import com.hotelmanagement.service.RoomService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import com.hotelmanagement.model.entity.Room;
-import com.hotelmanagement.model.entity.RoomStatus;
-import com.hotelmanagement.model.entity.RoomType;
 import com.hotelmanagement.service.RoomService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Controller
 public class AdminController {
 
     @Autowired
     private RoomService roomService;
+
+    @Autowired
+    private BookingService bookingService;
 
     @GetMapping("/admin/rooms")
     public String rooms(
@@ -80,5 +83,53 @@ public class AdminController {
     public String adminHome() {
         System.out.println("ADMIN HOME HIT");
         return "admin/admin-home";
+    }
+    @GetMapping("/admin/reports/bookings")
+    public String bookingReport(Model model) {
+
+        List<Booking> bookings =
+                bookingService.getAllBookings();
+
+        long confirmed =
+                bookings.stream()
+                        .filter(
+                                booking ->
+                                        booking.getBookingStatus()
+                                                ==
+                                                BookingStatus.CONFIRMED
+                        )
+                        .count();
+
+        long cancelled =
+                bookings.stream()
+                        .filter(
+                                booking ->
+                                        booking.getBookingStatus()
+                                                ==
+                                                BookingStatus.CANCELLED
+                        )
+                        .count();
+
+        model.addAttribute(
+                "bookings",
+                bookings
+        );
+
+        model.addAttribute(
+                "totalBookings",
+                bookings.size()
+        );
+
+        model.addAttribute(
+                "confirmedBookings",
+                confirmed
+        );
+
+        model.addAttribute(
+                "cancelledBookings",
+                cancelled
+        );
+
+        return "admin/report";
     }
 }

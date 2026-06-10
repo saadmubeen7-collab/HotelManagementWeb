@@ -14,7 +14,7 @@
 <body>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 <h2>Room Management</h2>
-<a href="${pageContext.request.contextPath}/admin/rooms/add">Add Room</a>
+<a href="${pageContext.request.contextPath}/spring/admin/rooms/add">Add Room</a>
 
 <br><br>
 

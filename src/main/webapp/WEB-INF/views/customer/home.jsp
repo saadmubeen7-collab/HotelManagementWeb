@@ -13,30 +13,20 @@
 
 <h3> ${sessionScope.loggedInUser}</h3>
 
-<a href="${pageContext.request.contextPath}/logout"> Logout</a>
-
+<a href="${pageContext.request.contextPath}/spring/logout">
+    Logout
+</a>
 <br><br>
-
-<a href="${pageContext.request.contextPath}/customer/bookings/create">
-
+<a href="${pageContext.request.contextPath}/spring/customer/bookings/create">
     Create Booking
-
 </a>
-
 <br><br>
-
-<a href="${pageContext.request.contextPath}/customer/reports/bookings">
-
+<a href="${pageContext.request.contextPath}/spring/admin/reports/bookings">
     View Booking Report
-
 </a>
-
 <br><br>
-
-<a href="${pageContext.request.contextPath}/customer/reports/async">
-
+<a href="${pageContext.request.contextPath}/spring/customer/reports/async">
     Generate Async Report
-
 </a>
 
 </body>
