@@ -38,6 +38,19 @@ public class ReceptionController {
         model.addAttribute("checkOutsCount", todayCheckOuts.size());
         model.addAttribute("totalToday", todayCheckIns.size() + todayCheckOuts.size());
 
+        model.addAttribute(
+                "occupiedRooms",
+                roomService.getRoomsByStatus(
+                        RoomStatus.OCCUPIED
+                ).size()
+        );
+
+        model.addAttribute(
+                "availableRooms",
+                roomService.getRoomsByStatus(
+                        RoomStatus.AVAILABLE
+                ).size()
+        );
         return "reception/dashboard";
     }
 
@@ -86,15 +99,13 @@ public class ReceptionController {
 
             Room room = booking.getRoom();
 
-            System.out.println("ROOM ID = " + room.getRoomId());
-            System.out.println("ROOM NUMBER = " + room.getRoomNumber());
-            System.out.println("ROOM STATUS BEFORE = " + room.getStatus());
+
 
             room.setStatus(RoomStatus.OCCUPIED);
 
             roomService.updateRoom(room);
 
-            System.out.println("ROOM STATUS AFTER = " + room.getStatus());
+
 
             System.out.println(
                     "Check-in completed for booking: "

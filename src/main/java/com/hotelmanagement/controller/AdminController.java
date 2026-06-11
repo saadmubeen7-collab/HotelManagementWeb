@@ -135,8 +135,32 @@ public class AdminController {
         return "redirect:/spring/admin/rooms";
     }
     @GetMapping("/admin/home")
-    public String adminHome() {
-        System.out.println("ADMIN HOME HIT");
+    public String adminHome(
+            Model model) {
+
+        model.addAttribute(
+                "totalRooms",
+                roomService.getAllRooms().size()
+        );
+
+        model.addAttribute(
+                "availableRooms",
+                roomService.getRoomsByStatus(
+                        RoomStatus.AVAILABLE
+                ).size()
+        );
+
+        model.addAttribute(
+                "occupiedRooms",
+                roomService.getRoomsByStatus(
+                        RoomStatus.OCCUPIED
+                ).size()
+        );
+
+        System.out.println(
+                "ADMIN HOME HIT"
+        );
+
         return "admin/admin-home";
     }
     @GetMapping("/admin/reports/bookings")

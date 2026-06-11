@@ -20,6 +20,26 @@
     <div class="card">
 
         <h1>Admin Dashboard</h1>
+        <hr>
+
+        <h3>System Statistics</h3>
+
+        <p>
+            <strong>Total Rooms:</strong>
+            ${totalRooms}
+        </p>
+
+        <p>
+            <strong>Available Rooms:</strong>
+            ${availableRooms}
+        </p>
+
+        <p>
+            <strong>Occupied Rooms:</strong>
+            ${occupiedRooms}
+        </p>
+
+        <hr>
 
         <p>
             Welcome Administrator

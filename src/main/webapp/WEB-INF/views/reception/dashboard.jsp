@@ -61,13 +61,30 @@
         <div class="stat-number"><c:out value="${totalToday}"/></div>
         <div class="stat-label">Total Operations Today</div>
     </div>
+    <div class="stat-card">
+        <div class="stat-number">
+            <c:out value="${availableRooms}"/>
+        </div>
+        <div class="stat-label">
+            Available Rooms
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">
+            <c:out value="${occupiedRooms}"/>
+        </div>
+        <div class="stat-label">
+            Occupied Rooms
+        </div>
+    </div>
 </div>
 
 <div class="action-buttons">
     <a href="${pageContext.request.contextPath}/spring/reception/checkins">View Check-Ins</a>
     <a href="${pageContext.request.contextPath}/spring/reception/checkouts">View Check-Outs</a>
 </div>
-<h3>ROLE = ${sessionScope.role}</h3>
+
 </body>
 </html>
 
