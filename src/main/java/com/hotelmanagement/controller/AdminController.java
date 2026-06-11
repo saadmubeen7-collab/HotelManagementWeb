@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import com.hotelmanagement.service.RoomService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -68,9 +67,7 @@ public class AdminController {
 
             return "redirect:/spring/admin/rooms";
         } catch (Exception e) {
-
-            e.printStackTrace();
-
+            System.out.println("Error adding room: " + e.getMessage());
             model.addAttribute(
                     "errorMessage",
                     e.getMessage()
@@ -78,6 +75,64 @@ public class AdminController {
 
             return "admin/add-room";
         }
+    }
+
+    @GetMapping("/admin/rooms/edit")
+    public String showEditRoomForm(@RequestParam("roomId") Long roomId, Model model) {
+        var rooms = roomService.getAllRooms();
+        var optional = rooms.stream().filter(r -> r.getRoomId().equals(roomId)).findFirst();
+        if (optional.isPresent()) {
+            model.addAttribute("room", optional.get());
+            model.addAttribute("roomTypes", RoomType.values());
+            model.addAttribute("roomStatuses", RoomStatus.values());
+            return "admin/edit-room";
+        }
+        return "redirect:/spring/admin/rooms";
+    }
+
+    @PostMapping("/admin/rooms/edit")
+    public String editRoom(
+            @RequestParam("roomId") Long roomId,
+            @RequestParam("roomNumber") String roomNumber,
+            @RequestParam("roomType") String roomType,
+            @RequestParam("price") String price,
+            @RequestParam("status") String status,
+            Model model) {
+
+        try {
+            Room room = new Room();
+            room.setRoomId(roomId);
+            room.setRoomNumber(roomNumber);
+            room.setRoomType(RoomType.valueOf(roomType));
+            room.setPrice(new java.math.BigDecimal(price));
+            room.setStatus(RoomStatus.valueOf(status));
+
+            roomService.updateRoom(room);
+            return "redirect:/spring/admin/rooms";
+        } catch (Exception e) {
+            System.out.println("Error editing room: " + e.getMessage());
+            model.addAttribute("errorMessage", e.getMessage());
+            return "admin/edit-room";
+        }
+    }
+
+    @PostMapping("/admin/rooms/delete")
+    public String deleteRoom(@RequestParam("roomId") Long roomId) {
+        roomService.deleteRoom(roomId);
+        return "redirect:/spring/admin/rooms";
+    }
+
+    @PostMapping("/admin/rooms/status")
+    public String updateRoomStatus(@RequestParam("roomId") Long roomId,
+                                   @RequestParam("status") String status) {
+
+        var optional = roomService.getAllRooms().stream().filter(r -> r.getRoomId().equals(roomId)).findFirst();
+        if (optional.isPresent()) {
+            Room room = optional.get();
+            room.setStatus(RoomStatus.valueOf(status));
+            roomService.updateRoom(room);
+        }
+        return "redirect:/spring/admin/rooms";
     }
     @GetMapping("/admin/home")
     public String adminHome() {

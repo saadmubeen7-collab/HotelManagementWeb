@@ -15,5 +15,6 @@ public interface RoomService {
     Room getMostExpensiveRoom();
     Room getCheapestRoom();
     void deleteRoom(Long roomId);
+    void updateRoom(Room room);
     List<Room> getRoomsByStatus(RoomStatus status);
 }

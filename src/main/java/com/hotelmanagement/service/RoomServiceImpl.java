@@ -70,6 +70,11 @@ public class RoomServiceImpl implements RoomService {
     }
 
     @Override
+    public void updateRoom(Room room) {
+        roomRepository.update(room);
+    }
+
+    @Override
     public List<Room> getRoomsByStatus(RoomStatus status) {
 
         return roomRepository.findByStatus(status);

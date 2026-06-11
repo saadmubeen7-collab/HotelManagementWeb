@@ -35,7 +35,12 @@ public class BookingServiceImpl implements BookingService {
                     "Invalid booking dates"
             );
         }
+        if (checkIn.isBefore(LocalDate.now())) {
 
+            throw new BusinessException(
+                    "Cannot create booking for past dates"
+            );
+        }
         Customer customer = customerRepository.findById(customerId)
                         .orElseThrow(() -> new BusinessException("Customer not found"));
 
@@ -48,7 +53,7 @@ public class BookingServiceImpl implements BookingService {
             throw new RoomUnavailableException("Room already booked");
         }
 
-        Booking booking = new Booking(customer, room, checkIn, checkOut, BookingStatus.CONFIRMED);
+        Booking booking = new Booking(customer, room, checkIn, checkOut, BookingStatus.PENDING);
         bookingRepository.save(booking);
 
         long totalDays = ChronoUnit.DAYS.between(checkIn, checkOut);
@@ -63,6 +68,32 @@ public class BookingServiceImpl implements BookingService {
     public List<Booking> getAllBookings() {
 
         return bookingRepository.findAll();
+    }
+
+    @Override
+    public List<Booking> getBookingsByCustomer(Long customerId) {
+        return bookingRepository.findBookingsByCustomer(customerId);
+    }
+
+    @Override
+    public Booking getBookingById(Long bookingId) {
+        return bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new BusinessException("Booking not found"));
+    }
+
+    @Override
+    public List<Booking> getPendingCheckIns(LocalDate checkInDate) {
+        return bookingRepository.findBookingsByCheckInDate(checkInDate);
+    }
+
+    @Override
+    public List<Booking> getPendingCheckOuts(LocalDate checkOutDate) {
+        return bookingRepository.findBookingsByCheckOutDate(checkOutDate);
+    }
+
+    @Override
+    public void updateBooking(Booking booking) {
+        bookingRepository.update(booking);
     }
 
     @Override

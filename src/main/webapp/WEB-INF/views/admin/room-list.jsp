@@ -25,6 +25,7 @@
         <th>Type</th>
         <th>Price</th>
         <th>Status</th>
+        <th>Actions</th>
     </tr>
     <c:forEach var="room"
                items="${rooms}">
@@ -44,6 +45,24 @@
             </td>
             <td>
                 <c:out value="${room.status}"/>
+            </td>
+            <td>
+                <a href="${pageContext.request.contextPath}/spring/admin/rooms/edit?roomId=${room.roomId}">Edit</a>
+
+                <form action="${pageContext.request.contextPath}/spring/admin/rooms/delete" method="post" style="display:inline">
+                    <input type="hidden" name="roomId" value="${room.roomId}" />
+                    <button type="submit" onclick="return confirm('Delete room ${room.roomNumber}?')">Delete</button>
+                </form>
+
+                <form action="${pageContext.request.contextPath}/spring/admin/rooms/status" method="post" style="display:inline">
+                    <input type="hidden" name="roomId" value="${room.roomId}" />
+                    <select name="status">
+                                <option value="AVAILABLE" <c:if test="${room.status=='AVAILABLE'}">selected</c:if>>AVAILABLE</option>
+                                <option value="OCCUPIED" <c:if test="${room.status=='OCCUPIED'}">selected</c:if>>OCCUPIED</option>
+                                <option value="MAINTENANCE" <c:if test="${room.status=='MAINTENANCE'}">selected</c:if>>MAINTENANCE</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
             </td>
         </tr>
     </c:forEach>

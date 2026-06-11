@@ -76,4 +76,33 @@ public class PaymentJPARepository implements PaymentRepository {
             entityManager.close();
         }
     }
+    @Override
+    public List<Payment> findByCustomerId(
+            Long customerId) {
+
+        EntityManager entityManager =
+                JPAUtil
+                        .getEntityManagerFactory()
+                        .createEntityManager();
+
+        List<Payment> payments =
+                entityManager
+                        .createQuery(
+                                """
+                                SELECT p
+                                FROM Payment p
+                                WHERE p.booking.customer.customerId = :customerId
+                                """,
+                                Payment.class
+                        )
+                        .setParameter(
+                                "customerId",
+                                customerId
+                        )
+                        .getResultList();
+
+        entityManager.close();
+
+        return payments;
+    }
 }

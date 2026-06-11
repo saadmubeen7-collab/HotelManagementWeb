@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter({"/admin/*","/customer/*","/receptionist/*"})
+@WebFilter("/spring/*")
 public class AuthenticationFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
@@ -37,6 +37,22 @@ public class AuthenticationFilter implements Filter {
                             + session.getAttribute("loggedInUser")
             );
         }
+        String uri =
+                httpRequest.getRequestURI();
+
+        if (
+                uri.contains("/spring/login")
+                        ||
+                        uri.contains("/spring/register")
+                        ||
+                        uri.contains("/spring/logout")
+        ) {
+
+            chain.doFilter(request, response);
+
+            return;
+        }
+
         boolean loggedIn =
                 session != null
                         &&
@@ -54,13 +70,11 @@ public class AuthenticationFilter implements Filter {
 
             return;
         }
+
         String role =
                 session.getAttribute(
                         "role"
                 ).toString();
-        String uri =
-                httpRequest.getRequestURI();
-
         System.out.println(
                 "ADMIN CHECK EXECUTED"
         );
@@ -94,7 +108,7 @@ public class AuthenticationFilter implements Filter {
             return;
         }
         if (
-                uri.contains("/receptionist/")
+                uri.contains("/reception/")
                         &&
                         !role.equals("RECEPTIONIST")
         ) {

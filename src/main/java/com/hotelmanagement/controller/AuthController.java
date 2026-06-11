@@ -54,6 +54,10 @@ public class AuthController {
                     "loggedInUser",
                     email
             );
+            session.setAttribute(
+                    "customerId",
+                    customer.getCustomerId()
+            );
 
             session.setAttribute(
                     "sessionId",
@@ -68,6 +72,11 @@ public class AuthController {
             if (customer.getRole() == UserRole.ADMIN) {
 
                 return "redirect:/spring/admin/home";
+            }
+
+            if (customer.getRole() == UserRole.RECEPTIONIST) {
+
+                return "redirect:/spring/reception/dashboard";
             }
 
             return "redirect:/spring/customer/home";

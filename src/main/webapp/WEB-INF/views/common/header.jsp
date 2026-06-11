@@ -20,6 +20,22 @@
 
         </c:when>
 
+        <c:when test="${sessionScope.role == 'RECEPTIONIST'}">
+
+            <a href="${pageContext.request.contextPath}/spring/reception/dashboard">
+                Dashboard
+            </a>
+
+            <a href="${pageContext.request.contextPath}/spring/reception/checkins">
+                Check-Ins
+            </a>
+
+            <a href="${pageContext.request.contextPath}/spring/reception/checkouts">
+                Check-Outs
+            </a>
+
+        </c:when>
+
         <c:otherwise>
 
             <a href="${pageContext.request.contextPath}/spring/customer/home">
@@ -32,6 +48,9 @@
 
             <a href="${pageContext.request.contextPath}/spring/admin/reports/bookings">
                 Reports
+            </a>
+            <a href="${pageContext.request.contextPath}/spring/customer/payments">
+                My Payments
             </a>
 
         </c:otherwise>

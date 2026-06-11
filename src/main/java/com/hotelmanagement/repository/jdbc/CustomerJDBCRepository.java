@@ -1,9 +1,12 @@
 package com.hotelmanagement.repository.jdbc;
+import com.hotelmanagement.config.JPAUtil;
+import com.hotelmanagement.model.entity.Booking;
 import com.hotelmanagement.model.entity.UserRole;
 import com.hotelmanagement.config.DBConnection;
 import com.hotelmanagement.exception.DataAccessException;
 import com.hotelmanagement.model.entity.Customer;
 import com.hotelmanagement.repository.CustomerRepository;
+import jakarta.persistence.EntityManager;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -44,28 +47,41 @@ public class CustomerJDBCRepository implements CustomerRepository {
     public Optional<Customer> findById(Long customerId) {
 
         String sql = """
-                SELECT *
-                FROM customers
-                WHERE customer_id = ?
-                """;
+            SELECT *
+            FROM customers
+            WHERE customer_id = ?
+            """;
 
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+             PreparedStatement preparedStatement =
+                     connection.prepareStatement(sql)) {
 
-            preparedStatement.setLong(1, customerId);
-            ResultSet resultSet = preparedStatement.executeQuery();
+            preparedStatement.setLong(
+                    1,
+                    customerId
+            );
+
+            ResultSet resultSet =
+                    preparedStatement.executeQuery();
 
             if (resultSet.next()) {
-                Customer customer = mapResultSet(resultSet);
+
+                Customer customer =
+                        mapResultSet(resultSet);
+
                 return Optional.of(customer);
             }
 
         } catch (SQLException e) {
-            throw new DataAccessException("Failed to fetch customer", e);
+
+            throw new DataAccessException(
+                    "Failed to fetch customer",
+                    e
+            );
         }
+
         return Optional.empty();
     }
-
     @Override
     public Optional<Customer> findByEmail(String email) {
 

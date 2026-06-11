@@ -13,7 +13,10 @@ public interface BookingRepository {
     List<Booking> findAll();
     List<Booking> findBookingsByRoom(Long roomId);
     List<Booking> findBookingsByStatus(BookingStatus status);
+    List<Booking> findBookingsByCustomer(Long customerId);
     boolean isRoomAvailable(Long roomId, LocalDate checkIn, LocalDate checkOut);
     void update(Booking booking);
     void delete(Long bookingId);
+    List<Booking> findBookingsByCheckInDate(LocalDate checkInDate);
+    List<Booking> findBookingsByCheckOutDate(LocalDate checkOutDate);
 }

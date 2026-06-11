@@ -60,6 +60,15 @@
       <version>6.4.4.Final</version>
     </dependency>
 
+    <!-- JBoss Logging used by Hibernate -->
+    <dependency>
+      <groupId>org.jboss.logging</groupId>
+      <artifactId>jboss-logging</artifactId>
+      <version>3.5.0.Final</version>
+    </dependency>
+
+    <!-- Note: SLF4J binding removed for deployment; app server logging will be used -->
+
     <!-- MySQL -->
 
     <dependency>
@@ -105,6 +114,13 @@
       <groupId>org.springframework</groupId>
       <artifactId>spring-webmvc</artifactId>
       <version>6.1.8</version>
+    </dependency>
+
+    <!-- HikariCP Connection Pool -->
+    <dependency>
+      <groupId>com.zaxxer</groupId>
+      <artifactId>HikariCP</artifactId>
+      <version>5.0.1</version>
     </dependency>
   </dependencies>
   <build>

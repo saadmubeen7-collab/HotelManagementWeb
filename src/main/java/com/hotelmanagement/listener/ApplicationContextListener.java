@@ -2,6 +2,7 @@ package com.hotelmanagement.listener;
 
 import com.hotelmanagement.config.ApplicationConstants;
 import com.hotelmanagement.config.JPAUtil;
+import com.hotelmanagement.config.DBConnection;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
@@ -23,6 +24,13 @@ public class ApplicationContextListener implements ServletContextListener {
         if (emf != null && emf.isOpen()) {
             emf.close();
             System.out.println("EntityManagerFactory Closed");
+        }
+        // Close HikariCP pool
+        try {
+            DBConnection.shutdown();
+            System.out.println("HikariCP datasource shutdown completed");
+        } catch (Exception e) {
+            System.out.println("Failed to shutdown HikariCP datasource: " + e.getMessage());
         }
     }
 }

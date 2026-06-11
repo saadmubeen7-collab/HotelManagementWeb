@@ -8,7 +8,7 @@
           href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
-<jsp:include page="/WEB-INF/views/common/header.jsp"/>
+ <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 <h2>Login</h2>
 <div class="container">
     <div class="card">

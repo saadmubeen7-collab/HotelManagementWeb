@@ -34,6 +34,16 @@
             <property name="jakarta.persistence.jdbc.password"
                       value=""/>
 
+            <!-- Use HikariCP as Hibernate's connection provider -->
+            <property name="hibernate.connection.provider_class"
+                      value="com.zaxxer.hikari.hibernate.HikariConnectionProvider"/>
+
+            <!-- Hikari configuration (overrides JDBC settings above for pooled JPA usage) -->
+            <property name="hibernate.hikari.jdbcUrl" value="jdbc:mysql://localhost:3306/hotel_management_system"/>
+            <property name="hibernate.hikari.username" value="root"/>
+            <property name="hibernate.hikari.password" value=""/>
+            <property name="hibernate.hikari.maximumPoolSize" value="10"/>
+
             <!-- Hibernate Properties -->
 
             <property name="hibernate.dialect"

@@ -14,9 +14,11 @@ public class Payment {
     @Column(name = "payment_id")
     private Long paymentId;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "booking_id",
-            nullable = false)
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(
+            name = "booking_id",
+            nullable = false
+    )
     private Booking booking;
 
     @Column(nullable = false,

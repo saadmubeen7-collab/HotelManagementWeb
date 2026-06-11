@@ -10,4 +10,5 @@ public interface PaymentRepository {
     Optional<Payment> findById(Long paymentId);
     List<Payment> findAll();
     void update(Payment payment);
+    List<Payment> findByCustomerId(Long customerId);
 }

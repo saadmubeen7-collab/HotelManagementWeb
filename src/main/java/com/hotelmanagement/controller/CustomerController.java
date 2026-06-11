@@ -1,8 +1,11 @@
 package com.hotelmanagement.controller;
 
+import com.hotelmanagement.exception.BusinessException;
+import com.hotelmanagement.model.entity.Booking;
 import com.hotelmanagement.service.BookingService;
 import com.hotelmanagement.service.RoomService;
 import com.hotelmanagement.thread.ReportTask;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,6 +39,116 @@ public class CustomerController {
         );
 
         return "customer/booking-form";
+    }
+
+    @GetMapping("/customer/bookings")
+    public String myBookings(
+            HttpSession session,
+            Model model) {
+
+        Long customerId =
+                (Long) session.getAttribute(
+                        "customerId"
+                );
+
+        model.addAttribute(
+                "bookings",
+                bookingService.getBookingsByCustomer(customerId)
+        );
+
+        model.addAttribute(
+                "customerId",
+                customerId
+        );
+
+        return "customer/my-bookings";
+    }
+
+    @GetMapping("/customer/bookings/history")
+    public String bookingHistory(
+            HttpSession session,
+            Model model) {
+
+        Long customerId =
+                (Long) session.getAttribute(
+                        "customerId"
+                );
+
+        model.addAttribute(
+                "bookings",
+                bookingService.getBookingsByCustomer(customerId)
+        );
+
+        model.addAttribute(
+                "customerId",
+                customerId
+        );
+
+        return "customer/booking-history";
+    }
+
+    @GetMapping("/customer/bookings/status")
+    public String bookingStatus(
+            @RequestParam("bookingId") Long bookingId,
+            HttpSession session,
+            Model model)  {
+
+        var booking =
+                bookingService.getBookingById(
+                        bookingId
+                );
+        Long customerId =
+                (Long) session.getAttribute(
+                        "customerId"
+                );
+
+        if (
+                !booking.getCustomer()
+                        .getCustomerId()
+                        .equals(customerId)
+        ) {
+
+            return "errors/403";
+        }
+        model.addAttribute("booking", booking);
+        return "customer/booking-status";
+    }
+
+    @PostMapping("/customer/bookings/cancel")
+    public String cancelBooking(
+            @RequestParam("bookingId") Long bookingId,
+            @RequestParam(value = "customerId", required = false) Long customerId,
+            HttpSession session) {
+
+        Booking booking =
+                bookingService.getBookingById(
+                        bookingId
+                );
+
+        Long loggedInCustomerId =
+                (Long) session.getAttribute(
+                        "customerId"
+                );
+
+        if (
+                !booking.getCustomer()
+                        .getCustomerId()
+                        .equals(loggedInCustomerId)
+        ) {
+
+            return "errors/403";
+        }
+
+        bookingService.cancelBooking(
+                bookingId
+        );
+
+        if (customerId != null) {
+
+            return "redirect:/spring/customer/bookings";
+        }
+
+        return "redirect:/spring/customer/home";
     }
 
     @PostMapping("/customer/bookings/create")
@@ -91,5 +204,12 @@ public class CustomerController {
         );
 
         return "customer/async-report";
+    }
+    @GetMapping("/customer/test")
+    public String test() {
+
+        throw new BusinessException(
+                "Global Exception Handler Working"
+        );
     }
 }
